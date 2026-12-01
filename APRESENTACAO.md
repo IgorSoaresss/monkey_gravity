@@ -8,7 +8,7 @@ Para encontrar rapidamente cada trecho, consulte o [índice de funções e linha
 
 > “Monkey Gravity é um jogo cooperativo para duas pessoas no mesmo teclado. Cada astronauta tem uma orientação de gravidade, e os dois precisam trabalhar juntos para acionar mecanismos e alcançar as saídas.”
 
-Abra a pasta no VS Code, execute `npm start` e acesse **http://localhost:8080**. No Windows, se necessário, use `npm.cmd start`.
+Abra a pasta no VS Code, execute `npm run start:av1` e acesse **http://localhost:8080**. No Windows, se necessário, use `npm.cmd run start:av1`.
 
 Mostre o menu, os nomes da equipe, a seleção de setores e os controles. Depois, entre na primeira fase e demonstre o movimento dos dois jogadores. O modo de executar é o mesmo da versão anterior: não há novas dependências do jogo.
 

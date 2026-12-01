@@ -10,20 +10,21 @@
       "problemMatcher": []
     },
     {
+      "label": "Build frontend",
+      "type": "process",
+      "command": "npm.cmd",
+      "args": ["run", "build"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": []
+    },
+    {
       "label": "Iniciar backend Spring Boot",
       "type": "process",
       "command": "${workspaceFolder}\\backend-java\\mvnw.cmd",
       "args": ["spring-boot:run"],
       "options": { "cwd": "${workspaceFolder}\\backend-java" },
-      "problemMatcher": [],
-      "presentation": { "reveal": "always", "panel": "dedicated" }
-    },
-    {
-      "label": "Iniciar Monkey Gravity AV2",
-      "type": "shell",
-      "command": "npm start",
-      "windows": { "command": "npm.cmd start" },
-      "options": { "cwd": "${workspaceFolder}" },
+      "dependsOn": "Build frontend",
+      "dependsOrder": "sequence",
       "problemMatcher": [],
       "presentation": { "reveal": "always", "panel": "dedicated" }
     }

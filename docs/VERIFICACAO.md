@@ -4,7 +4,7 @@ A referência desta revisão foi a pasta da versão 2 aprovada. A nova cópia re
 
 ## Código e recursos
 
-- **11 arquivos JavaScript:** a árvore sintática foi comparada antes e depois, desconsiderando comentários, posições no arquivo e representação textual dos literais. O resultado foi igual em todos os arquivos. Isso inclui motor, controladores, renderizador, seletor, dados dos sprites, servidor e testes.
+- **Código JavaScript do jogo e dos testes:** a árvore sintática foi comparada antes e depois, desconsiderando comentários, posições no arquivo e representação textual dos literais. O resultado foi igual nos arquivos preservados.
 - **3 arquivos CSS:** após remover comentários e normalizar a formatação, as regras e a ordem da cascata permaneceram iguais.
 - **2 arquivos JSON:** os dados de `package.json` e `.vscode/tasks.json` permaneceram iguais.
 - **6 recursos gráficos e de fonte:** os arquivos foram preservados byte a byte. Os hashes SHA-256 constam em [equivalencia-do-codigo.json](equivalencia-do-codigo.json).
@@ -14,9 +14,7 @@ Os formatadores e analisadores usados na revisão ficaram nas ferramentas de tra
 
 ## Testes do projeto
 
-`npm test` passou sem falhas. O relatório do Node.js apresentou 20 registros aprovados: 18 casos explícitos do motor, o carregamento do módulo do piloto e a verificação de estrutura.
-
-Os cinco testes de percurso completo continuaram concluindo as fases com comandos de movimento, salto e interação.
+`npm test` verifica o motor, os cinco percursos completos das fases e a estrutura das páginas. Os testes de integração do servidor Node.js foram removidos junto com aquele backend; o backend ativo é o Spring Boot.
 
 ## Navegação e funcionamento
 

@@ -5,16 +5,14 @@
   "private": true,
   "engines": { "node": "^20.19.0 || >=22.12.0" },
   "scripts": {
-    "dev": "node dev.js",
+    "dev": "vite --host 0.0.0.0",
     "build": "vite build",
-    "start": "npm run build && node server/index.js",
     "start:av1": "node serve.cjs",
     "test": "node --test tests/*.mjs"
   },
   "dependencies": {
     "react": "^19.2.0",
-    "react-dom": "^19.2.0",
-    "ws": "^8.21.0"
+    "react-dom": "^19.2.0"
   },
   "devDependencies": { "vite": "^8.0.0" }
 }

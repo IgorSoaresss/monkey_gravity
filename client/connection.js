@@ -3,8 +3,7 @@
 const STORAGE_KEY = 'monkey-gravity-av2-room';
 
 function getWebSocketUrl() {
-  const configuredBackend = new URLSearchParams(window.location.search).get('backend');
-  const url = new URL(configuredBackend || window.location.href, window.location.href);
+  const url = new URL(window.location.href);
   if (url.protocol === 'http:') url.protocol = 'ws:';
   else if (url.protocol === 'https:') url.protocol = 'wss:';
   else if (url.protocol !== 'ws:' && url.protocol !== 'wss:') {

@@ -1,5 +1,5 @@
 ﻿/**
- * SERVIDOR LOCAL DE ARQUIVOS, executado por npm start.
+ * SERVIDOR LOCAL DE ARQUIVOS da AV1, executado por npm run start:av1.
  * Usa apenas módulos nativos do Node.js. A simulação roda no navegador, não aqui.
  * PORT permite escolher outra porta; o endereço padrão permanece localhost:8080.
  */
