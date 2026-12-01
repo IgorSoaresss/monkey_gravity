@@ -1,0 +1,82 @@
+[
+  {
+    "screen": "ajuda.png",
+    "identicalPixels": true
+  },
+  {
+    "screen": "captura.png",
+    "identicalPixels": true
+  },
+  {
+    "screen": "config-jogo.png",
+    "identicalPixels": true
+  },
+  {
+    "screen": "config-menu.png",
+    "identicalPixels": true
+  },
+  {
+    "screen": "conflito.png",
+    "identicalPixels": true
+  },
+  {
+    "screen": "falha.png",
+    "identicalPixels": true
+  },
+  {
+    "screen": "fase-1.png",
+    "identicalPixels": true
+  },
+  {
+    "screen": "fase-2.png",
+    "identicalPixels": true
+  },
+  {
+    "screen": "fase-3.png",
+    "identicalPixels": true
+  },
+  {
+    "screen": "fase-4.png",
+    "identicalPixels": true
+  },
+  {
+    "screen": "fase-5.png",
+    "identicalPixels": true
+  },
+  {
+    "screen": "fase-concluida.png",
+    "identicalPixels": true
+  },
+  {
+    "screen": "jogo-mobile.png",
+    "identicalPixels": true
+  },
+  {
+    "screen": "menu.png",
+    "identicalPixels": true
+  },
+  {
+    "screen": "missao-concluida.png",
+    "identicalPixels": true
+  },
+  {
+    "screen": "pausa.png",
+    "identicalPixels": true
+  },
+  {
+    "screen": "salvo.png",
+    "identicalPixels": true
+  },
+  {
+    "screen": "selecao-menu.png",
+    "identicalPixels": true
+  },
+  {
+    "screen": "selecao-mobile.png",
+    "identicalPixels": true
+  },
+  {
+    "screen": "selecao-progressao.png",
+    "identicalPixels": true
+  }
+]

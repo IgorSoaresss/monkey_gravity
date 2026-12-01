@@ -1,0 +1,1354 @@
+/**
+ * ESTILOS — css/orbital.css.
+ * Regras e ordem da cascata preservadas. Somente formatação e comentários foram acrescentados.
+ */
+:root {
+  --metal: #7095c3;
+  --cyan: #00d5ff;
+  --navy: #00102a;
+}
+.flight-page {
+  background: #020b1c url('../assets/menu-clean.png') center/cover fixed;
+  color: #f4f8ff;
+}
+.flight-page .game-shell {
+  width: min(1650px, 100%);
+  max-width: none;
+  padding: 12px 20px 24px;
+  margin: auto;
+}
+
+/**
+ * Cabeçalho da partida: logo, título/placar e botões de ação.
+ */
+.flight-header {
+  display: grid;
+  grid-template-columns: 210px 1fr 246px;
+  gap: 22px;
+  align-items: center;
+  padding: 0 6px 12px;
+  border-bottom: 3px solid #5b7fa8;
+  box-shadow: 0 3px #020916;
+}
+.flight-brand img {
+  width: 210px;
+  height: 92px;
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+.mission-heading {
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 9px;
+  min-width: 0;
+}
+.mission-heading > h1 {
+  margin: 0 auto;
+  padding: 9px 16px;
+  border: 2px solid #00c9f6;
+  background: #001329;
+  box-shadow:
+    inset 0 0 0 3px #001e3e,
+    0 0 0 1px #022842;
+  width: min(520px, 100%);
+  text-align: center;
+  font-size: 23px;
+  line-height: 1.4;
+  white-space: nowrap;
+  clip-path: polygon(
+    8px 0,
+    calc(100% - 8px) 0,
+    100% 8px,
+    100% calc(100% - 8px),
+    calc(100% - 8px) 100%,
+    8px 100%,
+    0 calc(100% - 8px),
+    0 8px
+  );
+}
+.mission-heading .scores {
+  display: grid;
+  grid-template-columns: 1fr 140px 1fr;
+  gap: 12px;
+  margin: 0;
+}
+.flight-header .score {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 7px 9px;
+  border: 2px solid #00bfe8;
+  background: #00172c;
+  min-width: 0;
+  font-size: 12px;
+  box-shadow: inset 0 0 0 2px #00102b;
+  clip-path: polygon(
+    7px 0,
+    calc(100% - 7px) 0,
+    100% 7px,
+    100% calc(100% - 7px),
+    calc(100% - 7px) 100%,
+    7px 100%,
+    0 calc(100% - 7px),
+    0 7px
+  );
+}
+.flight-header .score.red {
+  border-color: #ff3847;
+  background: #210e24;
+}
+.flight-header .score strong {
+  font-size: 15px;
+  color: white;
+}
+.score #name1,
+.score #name2 {
+  color: white;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
+  max-width: 105px;
+}
+.score #gravity1,
+.score #gravity2 {
+  font-family: Consolas, monospace;
+  font-size: 25px;
+  line-height: 1;
+}
+.flight-header .team {
+  border: 2px solid #587ab0;
+  background: #071429;
+  font-family: Orbital, monospace;
+  text-align: center;
+  font-size: 12px;
+  padding: 6px;
+}
+.flight-header .team strong {
+  font-size: 16px;
+}
+.flight-actions {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+.flight-actions button {
+  height: 78px;
+  padding: 5px 3px;
+  font-size: 9px;
+  border: 2px solid #aac7ef;
+  background: #05142e;
+  box-shadow: inset 0 0 0 3px #263d67;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: center;
+  justify-content: center;
+}
+.flight-actions button > span {
+  font:
+    900 42px/1 Consolas,
+    monospace;
+  color: #f2f6ff;
+}
+.flight-actions button:hover {
+  border-color: #00dcff;
+  background: #0b2846;
+}
+.flight-page .viewport {
+  margin-top: 8px;
+  border: 3px solid #526f98;
+  outline: 2px solid #051327;
+  box-shadow: inset 0 0 0 2px #aac0dd;
+  overflow: hidden;
+}
+.flight-page #game {
+  aspect-ratio: 1280/520;
+  width: 100%;
+  height: auto;
+  outline-offset: -4px;
+}
+
+/**
+ * Rodapé: objetivo, teclas atuais dos dois jogadores e progresso da saída.
+ */
+.mission-footer {
+  display: grid;
+  grid-template-columns: 1.45fr 0.9fr 0.95fr 0.95fr;
+  gap: 18px;
+  align-items: center;
+  border-top: 5px solid #46658e;
+  box-shadow: 0 -2px #9ab6d7;
+  background: #02142c;
+  padding: 16px 10px;
+  margin-top: 8px;
+  min-height: 104px;
+}
+.objective-box {
+  border: 2px solid #00bced;
+  background: #001228;
+  padding: 12px 16px;
+  min-height: 74px;
+  clip-path: polygon(
+    7px 0,
+    calc(100% - 7px) 0,
+    100% 7px,
+    100% calc(100% - 7px),
+    calc(100% - 7px) 100%,
+    7px 100%,
+    0 calc(100% - 7px),
+    0 7px
+  );
+}
+.objective-box h2 {
+  margin: 0 0 8px;
+  font-size: 17px;
+  line-height: 1;
+}
+.objective-box p {
+  font-size: 12px;
+  line-height: 1.5;
+  color: #9fbff0;
+  margin: 0;
+  min-height: 36px;
+}
+.control-box {
+  font-size: 11px;
+  color: #e7f5ff;
+  border-left: 1px solid #6f8fba;
+  padding-left: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+.control-box strong {
+  font-size: 11px;
+}
+.control-box span {
+  display: flex;
+  gap: 5px;
+}
+.control-box kbd {
+  min-width: 25px;
+  min-height: 29px;
+  padding: 5px;
+  text-align: center;
+  font:
+    900 14px/1.2 Consolas,
+    monospace;
+  background: #03182e;
+  color: white;
+  border: 2px solid #00c3ff;
+  box-shadow: none;
+  clip-path: polygon(
+    4px 0,
+    calc(100% - 4px) 0,
+    100% 4px,
+    100% calc(100% - 4px),
+    calc(100% - 4px) 100%,
+    4px 100%,
+    0 calc(100% - 4px),
+    0 4px
+  );
+}
+.control-box.red kbd {
+  border-color: #ff3545;
+}
+.control-box kbd:last-child {
+  font-size: 11px;
+}
+.flight-status {
+  border-left: 1px solid #6e8fb7;
+  padding-left: 18px;
+}
+.flight-status .status {
+  border: 0;
+  padding: 0;
+  font-family: Orbital, monospace;
+  font-size: 11px;
+  line-height: 1.6;
+  color: #33ff72;
+}
+.flight-status #exit-label {
+  font-family: Orbital, monospace;
+  font-size: 11px;
+  line-height: 1.5;
+  margin: 8px 0 4px;
+}
+.flight-status .exit-progress {
+  height: 14px;
+  margin: 0;
+  border: 2px solid #9cb8df;
+  box-shadow: inset 0 0 0 2px #020a18;
+  padding: 2px;
+}
+.flight-status .exit-progress span {
+  background: repeating-linear-gradient(90deg, #02a9df 0 4px, #24d9ff 4px 5px);
+  transition: width 0.1s linear;
+}
+.mission-utilities {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 15px 0;
+  color: #7499c2;
+  font-size: 10px;
+}
+.mission-utilities button {
+  font-size: 9px;
+  min-height: 30px;
+  padding: 6px 10px;
+}
+.flight-page .logs {
+  margin: 10px 0 0;
+  background: #031329f5;
+}
+.flight-page .logs summary {
+  font-size: 10px;
+  color: #9cb8db;
+}
+.flight-page .logs h2 {
+  font-size: 12px;
+}
+.flight-page .details-grid {
+  font-size: 12px;
+}
+
+/**
+ * Painéis modais da partida: fundo escurecido, foco e área de rolagem.
+ */
+.flight-page .overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  background: #00091acf;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  overflow: auto;
+  backdrop-filter: none;
+}
+.flight-page .modal {
+  width: min(590px, 95vw);
+  max-height: 90vh;
+  padding: 34px 40px;
+  text-align: center;
+  border: 3px solid #6594bf;
+  background: #03132afc;
+  box-shadow:
+    inset 0 0 0 3px #001027,
+    inset 0 0 0 5px #2b5378,
+    0 14px 0 #000719;
+  overflow: auto;
+}
+.flight-page .modal h1 {
+  font-size: 26px;
+  margin: 4px 0 20px;
+  color: #fff;
+  line-height: 1.7;
+}
+.flight-page .modal .buttons {
+  max-width: 350px;
+  margin: 22px auto 0;
+  gap: 11px;
+}
+.flight-page .modal .buttons button {
+  font-size: 12px;
+  min-height: 43px;
+}
+.flight-page .modal p {
+  font-size: 13px;
+  color: #abc8e8;
+  line-height: 1.8;
+}
+.flight-page .modal .success {
+  color: #36ff84;
+}
+.modal-caption {
+  margin: 0 0 22px;
+}
+.victory-art {
+  width: 260px;
+  height: auto;
+  max-width: 100%;
+  margin: 0 auto;
+  image-rendering: pixelated;
+}
+.flight-page .modal:has(.settings-form) {
+  width: min(760px, 95vw);
+}
+.flight-page .modal:has(.settings-form) h1 {
+  font-size: 21px;
+}
+.flight-page .modal:has(.help-grid) {
+  width: min(800px, 95vw);
+}
+
+/**
+ * Estados do remapeamento: aguardando tecla, conflito e confirmação de salvamento.
+ */
+.capture-panel {
+  border: 2px solid #05cdff;
+  box-shadow: inset 0 0 0 3px #0d2a49;
+  background: #020e24;
+  padding: 20px;
+}
+.capture-panel.danger {
+  border-color: #ff263b;
+}
+.capture-panel h3 {
+  font-size: 13px;
+  line-height: 1.8;
+}
+.capture-panel p {
+  color: #99d5ff;
+}
+.settings-form > label {
+  color: #daeafe;
+}
+.settings-form .success {
+  padding: 10px;
+  border: 1px solid #23d773;
+  background: #06261e;
+}
+.settings-form .key-grid h3 {
+  font-size: 12px;
+  line-height: 1.6;
+}
+.settings-form .key-grid button {
+  font:
+    900 12px Consolas,
+    monospace;
+}
+.settings-form .row {
+  margin-top: 15px;
+}
+
+/**
+ * Aviso de falha elétrica, apresentado durante o prazo de reinício automático.
+ */
+.flight-page .fail-alert {
+  position: fixed;
+  z-index: 35;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(500px, 90vw);
+  padding: 32px 35px;
+  background: #130e25f9;
+  border: 3px solid #ed2b42;
+  box-shadow:
+    0 0 0 100vmax #000719b0,
+    inset 0 0 0 4px #2c162c;
+  text-align: center;
+}
+.failure-icon {
+  font:
+    900 60px/1 Consolas,
+    monospace;
+  color: #ff3949;
+}
+.fail-alert h1 {
+  color: #ff3747;
+  font-size: 21px;
+}
+.fail-alert p {
+  font-size: 12px;
+  color: #afbed5;
+}
+.fail-alert strong {
+  font-size: 10px;
+}
+.failure-progress {
+  height: 14px;
+  border: 2px solid #ff3545;
+  padding: 2px;
+  margin: 20px 0;
+}
+.failure-progress span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: #b5122e;
+}
+
+/**
+ * Seleção de fases em tela completa, compartilhada pelas duas páginas.
+ */
+/* The sector selector is its own complete screen, shared by menu and gameplay. */
+.overlay.is-selection {
+  padding: 0;
+  display: block;
+  background: #00112a;
+  overflow: auto;
+}
+.is-selection .selection-host {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  border: 0;
+  padding: 0;
+  background: none;
+  box-shadow: none;
+}
+.menu-dialog.is-selection {
+  position: fixed;
+  inset: 0;
+  margin: 0;
+  width: 100vw;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  padding: 0;
+  border: 0;
+  overflow: auto;
+  background: #00102b;
+}
+.menu-dialog.is-selection > #close-dialog {
+  display: none;
+}
+.menu-dialog.is-selection #info {
+  min-height: 100%;
+}
+.selection-board {
+  position: relative;
+  min-height: 100dvh;
+  width: 100%;
+  padding: 22px max(7vw, 24px) 110px;
+  background: #00112b url('../assets/menu-clean.png') left center/cover no-repeat;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: 10px ridge #4d6e99;
+  isolation: isolate;
+}
+.selection-logo {
+  width: 285px;
+  height: 140px;
+  object-fit: contain;
+  image-rendering: pixelated;
+  margin: -15px 0 -8px;
+}
+.selection-board > h1 {
+  font-size: clamp(26px, 3.3vw, 46px);
+  text-align: center;
+  line-height: 1.5;
+  margin: 0 0 24px;
+  text-shadow:
+    3px 3px #416296,
+    5px 5px #000719;
+}
+.sector-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 18px;
+  width: 100%;
+  max-width: 1320px;
+  position: relative;
+  z-index: 1;
+}
+.sector-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  clip-path: polygon(
+    9px 0,
+    calc(100% - 9px) 0,
+    100% 9px,
+    100% calc(100% - 9px),
+    calc(100% - 9px) 100%,
+    9px 100%,
+    0 calc(100% - 9px),
+    0 9px
+  );
+  padding: 12px 8px 8px;
+  border: 3px solid #628bbd;
+  background: #03142c;
+  box-shadow: inset 0 0 0 3px #152c4e;
+  min-width: 0;
+  opacity: 1 !important;
+  filter: none !important;
+}
+.sector-card:hover {
+  background: #061d39;
+}
+.sector-card:focus-visible {
+  outline: 3px solid white;
+  outline-offset: 4px;
+}
+.sector-card.selected {
+  border-color: #00e5ff;
+  box-shadow:
+    inset 0 0 0 3px #005a8d,
+    0 0 15px #00e6ff66;
+  background: #03203b;
+}
+.sector-number {
+  font-family: Orbital, monospace;
+  font-size: 22px;
+  color: #a3c2ef;
+  line-height: 1.5;
+}
+.sector-card.selected .sector-number {
+  color: #03d4ff;
+}
+.sector-card h2 {
+  font-size: 17px;
+  margin: 5px 0 12px;
+  color: #f7faff;
+  white-space: nowrap;
+  line-height: 1.5;
+}
+.sector-picture {
+  position: relative;
+  width: 100%;
+  border: 2px solid #4876a9;
+  overflow: hidden;
+  aspect-ratio: 240/212;
+  background: #001024;
+}
+.sector-picture canvas {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  image-rendering: pixelated;
+}
+.sector-card:disabled .sector-picture canvas {
+  filter: brightness(0.35) saturate(0.6);
+}
+.sector-lock {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font:
+    900 65px/1 Consolas,
+    monospace;
+  color: #b1c8e8;
+  text-shadow: 3px 3px #010a16;
+}
+.sector-state {
+  display: block;
+  width: 100%;
+  border: 2px solid #5377a3;
+  margin-top: 8px;
+  min-height: 35px;
+  padding: 9px 3px;
+  font-size: 12px;
+  color: #e7f5ff;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.sector-card.selected .sector-state {
+  color: #00ebff;
+  border-color: #00d5ff;
+}
+.sector-card.completed:not(.selected) .sector-state {
+  color: #32ff7c;
+}
+.sector-card:disabled .sector-state {
+  color: #a3b9d9;
+  background: #071328;
+}
+.sector-description {
+  width: min(780px, 85%);
+  margin: 24px auto 0;
+  padding: 16px 22px;
+  text-align: center;
+  border: 2px solid #00cfff;
+  background: #02142deb;
+  clip-path: polygon(
+    9px 0,
+    calc(100% - 9px) 0,
+    100% 9px,
+    100% calc(100% - 9px),
+    calc(100% - 9px) 100%,
+    9px 100%,
+    0 calc(100% - 9px),
+    0 9px
+  );
+}
+.sector-description h2 {
+  font-size: 19px;
+  margin: 0 0 8px;
+  line-height: 1.5;
+}
+.sector-description p {
+  font-size: 16px;
+  color: #9cbdef;
+  margin: 0;
+  line-height: 1.5;
+}
+.selection-actions {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: #102846ef;
+  border-top: 5px ridge #7598c5;
+  min-height: 86px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 12px 24px;
+}
+.selection-actions > button:first-child {
+  position: absolute;
+  left: 20px;
+  width: 170px;
+}
+.selection-actions > button:last-child {
+  width: 320px;
+  font-size: 21px;
+  min-height: 53px;
+}
+.selection-crew {
+  position: absolute;
+  width: 110px;
+  height: 125px;
+  image-rendering: pixelated;
+  z-index: 0;
+}
+.crew-blue {
+  bottom: 78px;
+  left: 12px;
+}
+.crew-red {
+  top: 8px;
+  right: 12px;
+}
+.menu-dialog:not(.is-selection) {
+  border: 3px solid #638bb4;
+}
+.menu-dialog:not(.is-selection) h1 {
+  font-size: 22px;
+  line-height: 1.7;
+}
+
+/**
+ * Ajustes de escala para monitores largos.
+ */
+@media (min-width: 1500px) {
+  .flight-header {
+    grid-template-columns: 240px 1fr 270px;
+  }
+  .flight-brand img {
+    width: 240px;
+  }
+  .objective-box p {
+    font-size: 14px;
+  }
+  .control-box {
+    flex-wrap: nowrap;
+  }
+  .mission-footer {
+    min-height: 115px;
+  }
+  .sector-grid {
+    gap: 20px;
+  }
+}
+
+/**
+ * Reorganização do cabeçalho e do rodapé em larguras intermediárias.
+ */
+@media (max-width: 1100px) {
+  .flight-header {
+    grid-template-columns: 150px 1fr 195px;
+    gap: 12px;
+  }
+  .flight-brand img {
+    width: 150px;
+    height: 80px;
+  }
+  .flight-actions {
+    gap: 6px;
+  }
+  .flight-actions button {
+    height: 68px;
+    font-size: 7px;
+  }
+  .flight-actions button > span {
+    font-size: 34px;
+  }
+  .mission-heading > h1 {
+    font-size: 17px;
+  }
+  .mission-heading .scores {
+    grid-template-columns: 1fr 100px 1fr;
+    gap: 5px;
+  }
+  .flight-header .score {
+    gap: 4px;
+    font-size: 9px;
+    padding: 5px;
+  }
+  .flight-header .team {
+    font-size: 9px;
+  }
+  .flight-header .team strong {
+    font-size: 12px;
+  }
+  .mission-footer {
+    gap: 10px;
+    grid-template-columns: 1.4fr 1fr 1fr;
+  }
+  .flight-status {
+    grid-column: 1/-1;
+    display: flex;
+    gap: 15px;
+    align-items: center;
+    border: 0;
+    padding: 0 10px;
+  }
+  .flight-status .exit-progress {
+    flex: 1;
+  }
+  .flight-status #exit-label {
+    margin: 0;
+  }
+  .objective-box {
+    min-height: 85px;
+    padding: 12px;
+  }
+  .objective-box p {
+    font-size: 11px;
+  }
+  .control-box {
+    padding-left: 10px;
+    gap: 8px;
+  }
+  .selection-board {
+    padding-left: 30px;
+    padding-right: 30px;
+  }
+  .sector-grid {
+    gap: 10px;
+  }
+  .sector-card h2 {
+    font-size: 13px;
+  }
+  .sector-number {
+    font-size: 18px;
+  }
+  .sector-state {
+    font-size: 9px;
+  }
+  .sector-description h2 {
+    font-size: 16px;
+  }
+  .sector-description p {
+    font-size: 14px;
+  }
+  .selection-logo {
+    height: 115px;
+  }
+  .selection-board > h1 {
+    margin-bottom: 18px;
+  }
+}
+
+/**
+ * Layout em telas menores: botões compactos e cartões em mais de uma linha.
+ */
+@media (max-width: 760px) {
+  .flight-page .game-shell {
+    padding: 8px;
+  }
+  .flight-header {
+    grid-template-columns: 110px 1fr;
+    padding: 0 0 10px;
+  }
+  .flight-brand img {
+    width: 110px;
+    height: 62px;
+  }
+  .mission-heading {
+    grid-row: 1;
+    grid-column: 2;
+    gap: 7px;
+  }
+  .mission-heading > h1 {
+    font-size: 13px;
+    padding: 7px;
+  }
+  .mission-heading .scores {
+    grid-template-columns: 1fr 70px 1fr;
+    gap: 4px;
+  }
+  .flight-header .score {
+    font-size: 8px;
+    gap: 3px;
+  }
+  .flight-header .score strong {
+    font-size: 10px;
+  }
+  .flight-header .score > span:last-child {
+    display: none;
+  }
+  .score #gravity1,
+  .score #gravity2 {
+    font-size: 18px;
+  }
+  .flight-header .team {
+    font-size: 8px;
+    padding: 6px 2px;
+  }
+  .flight-header .team strong {
+    font-size: 10px;
+  }
+  .flight-actions {
+    grid-column: 1/-1;
+    display: flex;
+    justify-content: flex-end;
+  }
+  .flight-actions button {
+    height: 35px;
+    min-width: 100px;
+    min-height: 35px;
+    flex-direction: row;
+    padding: 5px 12px;
+    font-size: 8px;
+  }
+  .flight-actions button > span {
+    font-size: 22px;
+  }
+  .mission-footer {
+    grid-template-columns: 1fr 1fr;
+    padding: 12px 8px;
+  }
+  .objective-box {
+    grid-column: 1/-1;
+    min-height: 0;
+  }
+  .objective-box h2 {
+    font-size: 13px;
+  }
+  .objective-box p {
+    min-height: 0;
+    font-size: 12px;
+  }
+  .control-box {
+    border-left: 0;
+    padding: 4px;
+  }
+  .control-box strong {
+    font-size: 9px;
+  }
+  .control-box kbd {
+    font-size: 12px;
+    min-width: 23px;
+    min-height: 27px;
+  }
+  .flight-status .status {
+    font-size: 8px;
+  }
+  .flight-status #exit-label {
+    font-size: 9px;
+  }
+  .mission-utilities {
+    font-size: 8px;
+    align-items: flex-start;
+  }
+  .mission-utilities span {
+    max-width: 55%;
+    line-height: 1.7;
+    text-align: right;
+  }
+  .flight-page .modal {
+    padding: 25px 22px;
+  }
+  .flight-page .modal h1 {
+    font-size: 20px;
+  }
+  .flight-page .modal .buttons button {
+    font-size: 10px;
+  }
+  .selection-board {
+    padding: 15px 22px 100px;
+    justify-content: flex-start;
+    border-width: 6px;
+  }
+  .selection-logo {
+    width: 210px;
+    height: 105px;
+    margin: -10px 0 0;
+  }
+  .selection-board > h1 {
+    font-size: 25px;
+    margin-bottom: 18px;
+  }
+  .sector-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .sector-card h2 {
+    font-size: 11px;
+    margin: 4px 0 9px;
+  }
+  .sector-number {
+    font-size: 15px;
+  }
+  .sector-state {
+    font-size: 8px;
+    white-space: normal;
+  }
+  .sector-description {
+    width: 100%;
+    margin-top: 18px;
+    padding: 12px;
+  }
+  .sector-description h2 {
+    font-size: 12px;
+  }
+  .sector-description p {
+    font-size: 12px;
+  }
+  .selection-crew {
+    display: none;
+  }
+  .selection-actions {
+    position: sticky;
+    bottom: -100px;
+    width: calc(100% + 44px);
+    margin: 20px -22px -100px;
+    gap: 14px;
+    min-height: 82px;
+  }
+  .selection-actions > button:first-child {
+    position: static;
+    left: auto;
+    width: 120px;
+    font-size: 10px;
+  }
+  .selection-actions > button:last-child {
+    width: 220px;
+    font-size: 15px;
+    min-height: 45px;
+  }
+}
+@media (max-width: 430px) {
+  .flight-header {
+    grid-template-columns: 1fr;
+  }
+  .flight-brand {
+    display: none;
+  }
+  .mission-heading {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .mission-heading > h1 {
+    font-size: 14px;
+  }
+  .flight-actions {
+    justify-content: center;
+  }
+  .flight-actions button {
+    flex: 1;
+    min-width: 0;
+  }
+  .flight-header .scores .score {
+    font-size: 10px;
+  }
+  .sector-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .sector-card h2 {
+    font-size: 12px;
+  }
+  .selection-board > h1 {
+    font-size: 21px;
+  }
+  .sector-description h2 {
+    font-size: 11px;
+  }
+  .sector-state {
+    font-size: 9px;
+  }
+  .selection-actions > button:last-child {
+    font-size: 13px;
+  }
+  .flight-page .modal h1 {
+    font-size: 17px;
+  }
+  .flight-page .modal .buttons button {
+    font-size: 10px;
+  }
+  .flight-page .key-grid {
+    grid-template-columns: 1fr;
+  }
+  .flight-page .settings-form > label {
+    font-size: 10px;
+  }
+}
+
+/**
+ * A preferência de animação reduzida também remove transições decorativas do CSS.
+ */
+@media (prefers-reduced-motion: reduce) {
+  .exit-progress span {
+    transition: none;
+  }
+}
+[data-reduced='true'] .exit-progress span {
+  transition: none;
+}
+
+/**
+ * Camada final de legibilidade. Preservar a ordem evita alterar a aparência aprovada.
+ */
+/* Larger copy keeps the 5×7 pixel alphabet readable on the flight deck. */
+.mission-heading > h1 {
+  font-size: 30px;
+}
+.flight-header .score {
+  font-size: 16px;
+}
+.flight-header .score strong {
+  font-size: 18px;
+}
+.flight-header .team {
+  font-size: 15px;
+}
+.flight-header .team strong {
+  font-size: 20px;
+}
+.flight-actions button {
+  font-size: 12px;
+}
+.objective-box h2 {
+  font-size: 23px;
+}
+.objective-box p {
+  font-size: 15px;
+}
+.control-box strong {
+  font-size: 15px;
+}
+.flight-status .status {
+  font-size: 14px;
+}
+.flight-status #exit-label {
+  font-size: 14px;
+}
+.sector-number {
+  font-size: 30px;
+}
+.sector-card h2 {
+  font-size: 22px;
+}
+.sector-state {
+  font-size: 16px;
+  min-height: 41px;
+}
+.selection-logo {
+  width: 410px;
+  height: 175px;
+}
+.selection-board > h1 {
+  font-size: clamp(30px, 3.6vw, 58px);
+}
+.selection-board {
+  padding-top: 10px;
+}
+.sector-description h2 {
+  font-size: 23px;
+}
+.sector-description p {
+  font-size: 19px;
+}
+.selection-actions > button:first-child {
+  font-size: 16px;
+}
+.selection-actions > button:last-child {
+  font-size: 26px;
+}
+.flight-page .modal .buttons button {
+  font-size: 15px;
+}
+.flight-page .modal h1 {
+  font-size: 32px;
+}
+.flight-page .modal p {
+  font-size: 16px;
+}
+.sector-lock {
+  font-size: 0;
+}
+.sector-lock:before {
+  content: '';
+  width: 35px;
+  height: 31px;
+  border: 8px solid #b7cde8;
+  border-bottom: 0;
+  position: absolute;
+  left: calc(50% - 25px);
+  top: calc(50% - 37px);
+  border-radius: 15px 15px 0 0;
+  box-shadow: 0 0 0 3px #041126;
+}
+.sector-lock:after {
+  content: '●';
+  position: absolute;
+  display: grid;
+  place-items: center;
+  left: calc(50% - 33px);
+  top: calc(50% - 8px);
+  width: 66px;
+  height: 49px;
+  background: #b7cde8;
+  color: #07142a;
+  border: 4px solid #112c4c;
+  font:
+    20px Consolas,
+    monospace;
+}
+@media (max-width: 1200px) {
+  .mission-heading > h1 {
+    font-size: 22px;
+  }
+  .flight-header .score {
+    font-size: 12px;
+  }
+  .flight-header .score strong {
+    font-size: 14px;
+  }
+  .flight-header .team {
+    font-size: 11px;
+  }
+  .flight-actions button {
+    font-size: 9px;
+  }
+  .sector-card h2 {
+    font-size: 15px;
+  }
+  .sector-number {
+    font-size: 24px;
+  }
+  .sector-state {
+    font-size: 12px;
+  }
+  .objective-box p {
+    font-size: 13px;
+  }
+  .control-box strong {
+    font-size: 12px;
+  }
+  .flight-status .status {
+    font-size: 12px;
+  }
+  .selection-logo {
+    width: 320px;
+    height: 145px;
+  }
+  .selection-board > h1 {
+    font-size: 42px;
+  }
+}
+@media (max-width: 760px) {
+  .mission-heading > h1 {
+    font-size: 16px;
+  }
+  .flight-header .score {
+    font-size: 10px;
+  }
+  .flight-header .team {
+    font-size: 9px;
+  }
+  .flight-header .score strong,
+  .flight-header .team strong {
+    font-size: 12px;
+  }
+  .objective-box h2 {
+    font-size: 17px;
+  }
+  .objective-box p {
+    font-size: 13px;
+  }
+  .control-box strong {
+    font-size: 11px;
+  }
+  .flight-status .status {
+    font-size: 9px;
+  }
+  .flight-status #exit-label {
+    font-size: 10px;
+  }
+  .flight-page .modal h1 {
+    font-size: 24px;
+  }
+  .flight-page .modal p {
+    font-size: 13px;
+  }
+  .flight-page .modal .buttons button {
+    font-size: 13px;
+  }
+  .selection-logo {
+    width: 260px;
+    height: 120px;
+  }
+  .selection-board > h1 {
+    font-size: 30px;
+  }
+  .sector-number {
+    font-size: 22px;
+  }
+  .sector-card h2 {
+    font-size: 14px;
+  }
+  .sector-state {
+    font-size: 10px;
+  }
+  .sector-description h2 {
+    font-size: 17px;
+  }
+  .sector-description p {
+    font-size: 14px;
+  }
+  .selection-actions > button:first-child {
+    font-size: 12px;
+  }
+  .selection-actions > button:last-child {
+    font-size: 17px;
+  }
+}
+@media (max-width: 430px) {
+  .selection-board > h1 {
+    font-size: 24px;
+  }
+  .sector-description h2 {
+    font-size: 14px;
+  }
+  .sector-state {
+    font-size: 11px;
+  }
+  .flight-page .modal h1 {
+    font-size: 22px;
+  }
+  .flight-actions button {
+    font-size: 10px;
+  }
+}
+.selection-crew {
+  width: 170px;
+  height: 193px;
+}
+.crew-blue {
+  left: 8px;
+}
+.crew-red {
+  right: 8px;
+}
+@media (max-width: 760px) {
+  .selection-crew {
+    display: none;
+  }
+}

@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="pt-BR">
+  <!-- Metadados e carregamento dos estilos. inicio.js é o ponto de entrada desta página. -->
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Monkey Gravity · Estação orbital</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/menu.css" />
+    <link rel="stylesheet" href="css/orbital.css" />
+    <script type="module" src="js/inicio.js"></script>
+  </head>
+  <body class="menu-page">
+    <main class="menu-scene">
+      <!-- Cabeçalho do menu e controle de áudio. -->
+      <header class="menu-heading">
+        <span>ESTAÇÃO ORBITAL / PROTOCOLO COOPERATIVO</span
+        ><button id="sound" aria-label="Silenciar áudio" aria-pressed="false">♪</button>
+      </header>
+      <div class="menu-layout">
+        <!-- Apresentação da missão e canvas decorativo dos astronautas. -->
+        <section class="mission-intro">
+          <img class="logo" src="assets/logo.png" alt="Monkey Gravity" />
+          <p class="eyebrow">DUAS GRAVIDADES. UMA EQUIPE.</p>
+          <h1>O espaço separa.<br />A cooperação conecta.</h1>
+          <p>
+            Dois macacos astronautas, gravidades opostas e uma estação para restaurar. Abram
+            caminhos um para o outro e voltem para casa juntos.
+          </p>
+          <div class="crew-art">
+            <canvas
+              id="crew"
+              width="320"
+              height="160"
+              aria-label="Macacos astronautas azul e vermelho"
+            ></canvas>
+          </div>
+          <div class="mission-tags">
+            <span>2 JOGADORES</span><span>5 SETORES</span><span>MESMO TECLADO</span>
+          </div>
+        </section>
+        <!-- Formulário da equipe. inicio.js valida os nomes e encaminha os dados para jogo.html. -->
+        <section class="panel launch-panel" id="names-panel">
+          <p class="eyebrow">01 / PREPARAR MISSÃO</p>
+          <h2>NOMES DOS JOGADORES</h2>
+          <form id="start" novalidate>
+            <label class="blue"
+              ><span>↑ JOGADOR 1 · AZUL</span
+              ><input
+                name="jogador1"
+                maxlength="20"
+                placeholder="Nome do astronauta azul"
+                autocomplete="off" /></label
+            ><label class="red"
+              ><span>↓ JOGADOR 2 · VERMELHO</span
+              ><input
+                name="jogador2"
+                maxlength="20"
+                placeholder="Nome do astronauta vermelho"
+                autocomplete="off"
+            /></label>
+            <p id="error" role="alert"></p>
+            <button class="primary" id="play" type="submit">INICIAR MISSÃO →</button>
+          </form>
+          <nav class="menu-actions">
+            <button id="phases">SELECIONAR FASE</button
+            ><button id="help" aria-expanded="false">COMO JOGAR</button
+            ><button id="settings">CONFIGURAÇÕES</button>
+          </nav>
+        </section>
+      </div>
+      <!-- Ajuda expansível preenchida com os controles realmente configurados. -->
+      <section class="panel inline-help" id="help-panel" hidden></section>
+      <footer>MONKEY GRAVITY <span>·</span> COOPERAÇÃO ACIMA DE TUDO</footer>
+    </main>
+    <!-- Painel reutilizado para validação, configurações e seleção de fases. -->
+    <dialog id="menu-dialog" class="panel menu-dialog">
+      <button id="close-dialog" class="close-dialog" aria-label="Fechar">×</button>
+      <section id="info"></section>
+    </dialog>
+  </body>
+</html>

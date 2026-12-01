@@ -1,0 +1,179 @@
+/**
+ * ESTILOS — css/menu.css.
+ * Regras e ordem da cascata preservadas. Somente formatação e comentários foram acrescentados.
+ */
+.menu-page {
+  background: #020c20 url('../assets/menu-clean.png') center/cover fixed no-repeat;
+}
+.menu-scene {
+  max-width: 1280px;
+  margin: auto;
+  padding: 26px 48px 0;
+  min-height: 100vh;
+}
+.menu-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: #99bedf;
+  border-bottom: 1px solid #325474;
+  padding-bottom: 14px;
+}
+/**
+ * Composição do menu em duas colunas: apresentação à esquerda e formulário à direita.
+ */
+.menu-layout {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 80px;
+  align-items: center;
+  min-height: 660px;
+}
+.mission-intro .logo {
+  width: 100%;
+  max-width: 490px;
+  height: 210px;
+  object-fit: contain;
+  margin: -25px 0 -10px;
+}
+.mission-intro h1 {
+  font-size: 27px;
+  line-height: 1.5;
+}
+.mission-intro > p:not(.eyebrow) {
+  max-width: 470px;
+  color: #afc7df;
+  font-size: 14px;
+}
+.mission-tags {
+  display: flex;
+  gap: 18px;
+  font-size: 10px;
+  color: #8fb1d1;
+  letter-spacing: 1px;
+}
+.crew-art {
+  height: 150px;
+}
+.crew-art canvas {
+  width: 300px;
+  height: 150px;
+}
+/**
+ * Formulário da equipe e navegação para os painéis auxiliares.
+ */
+.launch-panel {
+  padding: 30px;
+}
+.launch-panel h2 {
+  font-size: 20px;
+  margin: 12px 0 26px;
+}
+.launch-panel input {
+  margin-top: 4px;
+}
+.launch-panel label {
+  font-size: 12px;
+}
+.launch-panel .primary {
+  width: 100%;
+  margin: 2px 0 14px;
+}
+.menu-actions {
+  display: grid;
+  gap: 9px;
+  border-top: 1px solid #294865;
+  padding-top: 20px;
+}
+.menu-actions button {
+  font-size: 12px;
+}
+/**
+ * Dialog usado para configurações, validação e seleção de setores no menu.
+ */
+.menu-dialog {
+  width: min(900px, 95vw);
+  max-height: 90vh;
+  overflow: auto;
+  color: #eaf4ff;
+}
+.menu-dialog::backdrop {
+  background: #010714d9;
+}
+.close-dialog {
+  float: right;
+  padding: 5px 10px;
+  position: relative;
+  z-index: 2;
+}
+.inline-help {
+  margin-bottom: 25px;
+}
+.menu-scene footer {
+  padding: 22px 0;
+  font-size: 10px;
+}
+.menu-scene footer span {
+  color: #00c9ff;
+  margin: 0 14px;
+}
+/**
+ * Adaptação do menu para telas intermediárias.
+ */
+@media (max-width: 850px) {
+  .menu-scene {
+    padding: 16px 22px;
+  }
+  .menu-layout {
+    gap: 25px;
+    min-height: 0;
+    padding: 30px 0;
+  }
+  .mission-intro h1 {
+    font-size: 22px;
+  }
+  .mission-intro .logo {
+    height: 150px;
+  }
+  .mission-tags {
+    gap: 8px;
+    font-size: 8px;
+  }
+  .launch-panel {
+    padding: 22px;
+  }
+}
+/**
+ * Em telas estreitas, as duas colunas passam a uma única coluna.
+ */
+@media (max-width: 620px) {
+  .menu-layout {
+    grid-template-columns: 1fr;
+  }
+  .mission-intro {
+    text-align: center;
+  }
+  .mission-intro .logo {
+    margin: auto;
+    width: 85%;
+  }
+  .mission-intro > p:not(.eyebrow) {
+    margin: auto;
+  }
+  .mission-intro h1 {
+    font-size: 18px;
+  }
+  .crew-art {
+    display: none;
+  }
+  .mission-tags {
+    justify-content: center;
+    margin-top: 20px;
+  }
+  .menu-heading {
+    font-size: 8px;
+    letter-spacing: 1px;
+  }
+}

@@ -1,0 +1,142 @@
+{
+  "verified": [
+    {
+      "file": "js/engine.js",
+      "type": "JavaScript",
+      "sameAst": true,
+      "originalBytes": 11063,
+      "formattedBytes": 21990
+    },
+    {
+      "file": "js/app.js",
+      "type": "JavaScript",
+      "sameAst": true,
+      "originalBytes": 11767,
+      "formattedBytes": 18406
+    },
+    {
+      "file": "js/inicio.js",
+      "type": "JavaScript",
+      "sameAst": true,
+      "originalBytes": 2959,
+      "formattedBytes": 5024
+    },
+    {
+      "file": "js/shared.js",
+      "type": "JavaScript",
+      "sameAst": true,
+      "originalBytes": 7618,
+      "formattedBytes": 12418
+    },
+    {
+      "file": "js/selection.js",
+      "type": "JavaScript",
+      "sameAst": true,
+      "originalBytes": 3622,
+      "formattedBytes": 5853
+    },
+    {
+      "file": "js/render.js",
+      "type": "JavaScript",
+      "sameAst": true,
+      "originalBytes": 10039,
+      "formattedBytes": 17158
+    },
+    {
+      "file": "js/sprite-frames.js",
+      "type": "JavaScript",
+      "sameAst": true,
+      "originalBytes": 293,
+      "formattedBytes": 762
+    },
+    {
+      "file": "serve.cjs",
+      "type": "JavaScript",
+      "sameAst": true,
+      "originalBytes": 747,
+      "formattedBytes": 1509
+    },
+    {
+      "file": "tests/engine.test.mjs",
+      "type": "JavaScript",
+      "sameAst": true,
+      "originalBytes": 4856,
+      "formattedBytes": 6157
+    },
+    {
+      "file": "tests/pilot.mjs",
+      "type": "JavaScript",
+      "sameAst": true,
+      "originalBytes": 3337,
+      "formattedBytes": 6174
+    },
+    {
+      "file": "tests/structure.test.mjs",
+      "type": "JavaScript",
+      "sameAst": true,
+      "originalBytes": 914,
+      "formattedBytes": 1236
+    },
+    {
+      "file": "css/style.css",
+      "type": "CSS",
+      "sameRulesAndOrder": true
+    },
+    {
+      "file": "css/menu.css",
+      "type": "CSS",
+      "sameRulesAndOrder": true
+    },
+    {
+      "file": "css/orbital.css",
+      "type": "CSS",
+      "sameRulesAndOrder": true
+    },
+    {
+      "file": "index.html",
+      "type": "HTML",
+      "commentsAndFormattingOnly": true
+    },
+    {
+      "file": "jogo.html",
+      "type": "HTML",
+      "commentsAndFormattingOnly": true
+    },
+    {
+      "file": "package.json",
+      "type": "JSON",
+      "sameData": true
+    },
+    {
+      "file": ".vscode/tasks.json",
+      "type": "JSON",
+      "sameData": true
+    }
+  ],
+  "assets": [
+    {
+      "file": "assets/astronauts.png",
+      "sha256": "45ad89ecc3767bd0a2b4430948c75d54beede33de0f9f867ba229d0b147084f9"
+    },
+    {
+      "file": "assets/logo.png",
+      "sha256": "e1e7794f1aee955a1a79a58c2cd72147c31ea952ec5dd3016184b21eacd67b7b"
+    },
+    {
+      "file": "assets/menu-clean.png",
+      "sha256": "6d8a0f54605f678b42ee92cc675f8a49bc049d3bd32e5864a1566e5eb6d5b0fc"
+    },
+    {
+      "file": "assets/menu-inicial.png",
+      "sha256": "b5a84080e07c9fc403549038c51f1846c2e1cc8ab20cf382057f29777a1aaa59"
+    },
+    {
+      "file": "assets/menu-reference.png",
+      "sha256": "0b6e8bd4699e9e229cdf5d086e636e0fb5164c6e404ada7ac7105721a5fc561c"
+    },
+    {
+      "file": "assets/orbital-pixel.woff2",
+      "sha256": "b0d522f6d422a6f659a0027d430cb1e6815dff8a920aa328bf339edadded5566"
+    }
+  ]
+}

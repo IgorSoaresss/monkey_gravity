@@ -1,0 +1,9 @@
+# Recursos gráficos
+
+O arquivo `assets/astronauts.png` foi criado com a ferramenta imagegen integrada, usando as referências visuais fornecidas. Não foi usado o modo CLI/API. `js/sprite-frames.js` registra os limites dos quadros; o renderizador reutiliza a mesma folha e preserva a proporção de cada sprite.
+
+Os arquivos `assets/logo.png` e `assets/menu-clean.png` vieram do projeto original. A fonte `assets/orbital-pixel.woff2` contém um alfabeto de pixels desenhado para o projeto. Plataformas, circuitos, campos, portas, placas, terminais e núcleo são desenhados pelo código.
+
+## Prompt da folha de sprites
+
+Create a production game SPRITE SHEET asset based on the astronaut monkeys in the supplied Monkey Gravity reference screens. Output ONE transparent PNG 1536x1024 arranged precisely as a 6 columns by 2 rows equal-cell grid. Each cell 256x512, transparent background, character centered horizontally, whole character including tail and boots contained inside x+40..x+216, y+160..y+360 of its cell; no cropping, no labels, no extra objects. ROW 1: BLUE astronaut monkey idle facing right, walk right pose 1, walk right pose 2, jumping right, falling right, cheering. ROW 2: RED astronaut monkey same six poses, upright (the game rotates for inverted gravity). Match the provided references as closely as possible: cute brown and beige monkey face, round ears, small black pixel eyes, white helmet with chunky dark navy outlines, white astronaut suit with blue/red accents, white gloves, colored boots, curved brown tail at left. Blue chest has up arrow, red chest has down arrow. Crisp professional 16-bit pixel art, limited palette, NO smooth gradients or antialiasing, no shadow outside silhouette. All 12 characters have same scale and proportions. This is an isolated reusable sprite sheet, not a screenshot, not a full level, no logo, no text, no tiles, no background. Preserve original reference identity.
