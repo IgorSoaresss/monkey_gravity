@@ -2,6 +2,23 @@
   "version": "2.0.0",
   "tasks": [
     {
+      "label": "Maven Compile",
+      "type": "process",
+      "command": "${workspaceFolder}\\backend-java\\mvnw.cmd",
+      "args": ["compile"],
+      "options": { "cwd": "${workspaceFolder}\\backend-java" },
+      "problemMatcher": []
+    },
+    {
+      "label": "Iniciar backend Spring Boot",
+      "type": "process",
+      "command": "${workspaceFolder}\\backend-java\\mvnw.cmd",
+      "args": ["spring-boot:run"],
+      "options": { "cwd": "${workspaceFolder}\\backend-java" },
+      "problemMatcher": [],
+      "presentation": { "reveal": "always", "panel": "dedicated" }
+    },
+    {
       "label": "Iniciar Monkey Gravity AV2",
       "type": "shell",
       "command": "npm start",

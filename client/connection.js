@@ -2,6 +2,20 @@
 
 const STORAGE_KEY = 'monkey-gravity-av2-room';
 
+function getWebSocketUrl() {
+  const configuredBackend = new URLSearchParams(window.location.search).get('backend');
+  const url = new URL(configuredBackend || window.location.href, window.location.href);
+  if (url.protocol === 'http:') url.protocol = 'ws:';
+  else if (url.protocol === 'https:') url.protocol = 'wss:';
+  else if (url.protocol !== 'ws:' && url.protocol !== 'wss:') {
+    throw new Error('A URL do backend deve usar HTTP, HTTPS, WS ou WSS.');
+  }
+  url.pathname = '/ws';
+  url.search = '';
+  url.hash = '';
+  return url;
+}
+
 function readSession() {
   try { return JSON.parse(sessionStorage.getItem(STORAGE_KEY)); }
   catch { return null; }
@@ -40,8 +54,14 @@ export function useConnection() {
 
     function connect() {
       setConnection('connecting');
-      const url = new URL('/ws', window.location.href);
-      url.protocol = url.protocol === 'https:' ? 'wss:' : 'ws:';
+      let url;
+      try {
+        url = getWebSocketUrl();
+      } catch (connectionError) {
+        setConnection('offline');
+        setError(connectionError.message);
+        return;
+      }
       const ws = new WebSocket(url);
       socket.current = ws;
 
